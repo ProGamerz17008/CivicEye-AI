@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-bmw-blue: #1C69D4;
+  --color-bmw-red: #E2231A;
+  --color-charcoal: #0A0A0A;
+}
+
+:root {
+  --bmw-blue: #1C69D4;
+  --bmw-red: #E2231A;
+  --charcoal: #0A0A0A;
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --m-stripe: linear-gradient(90deg, #1C69D4 0%, #101010 33%, #8A1010 66%, #E2231A 100%);
+}
+
+body {
+  background-color: var(--charcoal);
+  background-image: radial-gradient(circle at 80% 20%, rgba(28, 105, 212, 0.15) 0%, transparent 40%), radial-gradient(circle at 20% 80%, rgba(226, 35, 26, 0.1) 0%, transparent 40%);
+  color: #FFFFFF;
+}
+
+@layer utilities {
+  .m-accent {
+    height: 3px;
+    width: 100%;
+    background: var(--m-stripe);
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 50;
+  }
+
+  .glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+  }
+  
+  .glass-card-hover {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .glass-card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(28, 105, 212, 0.4);
+    box-shadow: 0 12px 40px 0 rgba(28, 105, 212, 0.25);
+  }
+
+  .glass-button-primary {
+    background: rgba(226, 35, 26, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(226, 35, 26, 0.4);
+    box-shadow: 0 0 20px rgba(226, 35, 26, 0.3);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-button-primary:hover {
+    background: rgba(226, 35, 26, 1);
+    border-color: rgba(226, 35, 26, 0.7);
+    box-shadow: 0 0 30px rgba(226, 35, 26, 0.5);
+    transform: translateY(-2px);
+  }
+
+  .glass-button-secondary {
+    background: rgba(28, 105, 212, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(28, 105, 212, 0.5);
+    box-shadow: 0 0 15px rgba(28, 105, 212, 0.15);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-button-secondary:hover {
+    background: rgba(28, 105, 212, 0.35);
+    border-color: rgba(28, 105, 212, 0.7);
+    box-shadow: 0 0 25px rgba(28, 105, 212, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .glass-input {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-input:focus {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(28, 105, 212, 0.5);
+    box-shadow: 0 0 15px rgba(28, 105, 212, 0.2);
+    outline: none;
+  }
+}
+
+/* Custom Scrollbar for premium dark feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 10, 10, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 105, 212, 0.5);
+}
+
+/* Ambient animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 25s linear infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+/* Hide scrollbar on specific elements */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
